@@ -303,12 +303,18 @@ body {
 
 .timeline-pin-wrap {
   position: absolute;
-  left: -2.5rem;
+  left: -2rem;
   top: 1.25rem;
   width: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .timeline-pin-wrap {
+    left: -2.5rem;
+  }
 }
 
 .timeline-pin {

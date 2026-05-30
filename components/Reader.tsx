@@ -13,6 +13,7 @@ interface Heading {
 interface ReaderProps {
   content: string;
   locale: string;
+  outlineState?: 'open' | 'collapsed' | 'hidden';
 }
 
 // Extract headings from markdown for outline generation
@@ -69,10 +70,10 @@ function makeHeadingComponents(headings: Heading[]) {
   };
 }
 
-export default function Reader({ content, locale }: ReaderProps) {
+export default function Reader({ content, locale, outlineState = 'open' }: ReaderProps) {
   const [fontSize, setFontSize] = useState(0); // -2 to +4
   const [activeId, setActiveId] = useState('');
-  const [outlineOpen, setOutlineOpen] = useState(true);
+  const [outlineOpen, setOutlineOpen] = useState(outlineState !== 'collapsed');
   const headings = extractHeadings(content);
 
   // Intersection observer for outline highlighting
@@ -144,10 +145,10 @@ export default function Reader({ content, locale }: ReaderProps) {
 
       {/* Content grid: outline + prose */}
       <div
-        className="grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]"
+        className={headings.length > 0 && outlineState !== 'hidden' ? "grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]" : ""}
       >
         {/* Outline sidebar (collapsible on mobile, sticky on desktop) */}
-        {headings.length > 0 && (
+        {headings.length > 0 && outlineState !== 'hidden' && (
           <div
             className="reader-outline lg:sticky animate-fade-in"
             style={{ alignSelf: 'start', top: '6rem', marginBottom: '1rem' }}

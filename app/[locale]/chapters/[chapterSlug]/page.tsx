@@ -102,7 +102,7 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
 
           {/* Body */}
           <div className="reader-body">
-            <Reader content={content} locale={loc} />
+            <Reader content={content} locale={loc} outlineState={chapter.outlineState} />
           </div>
 
           {/* Navigation footer */}
