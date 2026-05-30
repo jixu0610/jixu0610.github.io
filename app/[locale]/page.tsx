@@ -46,14 +46,13 @@ export default async function HomePage({ params }: HomePageProps) {
   };
 
   return (
-    <main style={{ padding: '1.5rem 1rem 4rem', minHeight: '80vh' }}>
+    <main className="min-h-[80vh] py-6 px-2 sm:px-4 sm:py-8">
       <h1 className="sr-only">{book.title}</h1>
 
       <div className="page-wrap">
         {/* Timeline Panel */}
         <section
-          className="surface-panel rounded-[1.4rem] animate-fade-in"
-          style={{ padding: '1.5rem 1.75rem' }}
+          className="surface-panel rounded-[1.4rem] animate-fade-in p-5 sm:p-7"
         >
           {/* Header */}
           <div className="flex flex-wrap items-end justify-between gap-4">

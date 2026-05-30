@@ -259,7 +259,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding-left: 2.5rem;
+  padding-left: 2rem;
+}
+
+@media (min-width: 640px) {
+  .timeline-list {
+    padding-left: 2.5rem;
+  }
 }
 
 .timeline-entry {
@@ -279,8 +285,14 @@ body {
   background-color: var(--background);
   border: 1px solid color-mix(in oklab, var(--accent-strong) 40%, transparent);
   border-radius: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 0.875rem 1rem;
   transition: all 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .timeline-card {
+    padding: 1rem 1.25rem;
+  }
 }
 
 .timeline-entry:hover .timeline-card {
