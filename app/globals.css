@@ -4,20 +4,20 @@
    DESIGN TOKENS — LIGHT THEME
    ============================================================ */
 :root[data-theme='light'] {
-  --background: oklch(97.5% .012 84);
-  --surface-raised: oklab(99.24% .000397208 .00377919);
-  --surface-soft: oklab(98.344% .000769329 .00731969);
-  --chrome-surface: oklab(98.848% .000334678 .00382539);
-  --reader-surface: oklab(98.642% .000405983 .00580583);
-  --footer-surface: oklab(95.584% .00153647 .0109326);
-  --foreground: oklch(28% .028 62);
-  --foreground-muted: oklch(49% .014 64);
-  --accent-strong: oklch(61% .066 58);
-  --accent-ink: oklch(42% .055 56);
-  --accent-soft: oklch(82% .03 72);
-  --accent-wash: oklab(91% .00483844 .0194059/.52);
-  --line: color-mix(in oklab, var(--foreground) 14%, transparent);
-  --line-strong: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --background: #faf6f0;
+  --surface-raised: #ffffff;
+  --surface-soft: #f2ece4;
+  --chrome-surface: #ffffff;
+  --reader-surface: #fcf9f5;
+  --footer-surface: #f2ece4;
+  --foreground: #4a4238;
+  --foreground-muted: #8c8273;
+  --accent-strong: #c8a97e;
+  --accent-ink: #8c7355;
+  --accent-soft: #e6d5bd;
+  --accent-wash: rgba(200, 169, 126, 0.15);
+  --line: rgba(200, 169, 126, 0.25);
+  --line-strong: rgba(200, 169, 126, 0.45);
 
   --reader-body-size: 1.0625rem;
   --reader-body-leading: 2;
@@ -68,7 +68,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
@@ -249,10 +249,10 @@ body {
 .timeline-rail {
   position: absolute;
   left: 0.75rem;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--line), transparent);
+  top: 1.5rem;
+  bottom: -1.5rem;
+  width: 2px;
+  background-color: color-mix(in oklab, var(--accent-strong) 40%, transparent);
 }
 
 .timeline-list {
@@ -267,20 +267,26 @@ body {
   display: block;
   text-decoration: none;
   color: inherit;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0 0 1.25rem;
   transition: all 0.15s ease;
 }
 
 .timeline-entry:last-child {
-  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.timeline-card {
+  background-color: var(--background);
+  border: 1px solid color-mix(in oklab, var(--accent-strong) 40%, transparent);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  transition: all 0.2s ease;
 }
 
 .timeline-entry:hover .timeline-card {
   background-color: var(--surface-soft);
-  border-radius: 0.75rem;
-  padding: 0.75rem;
-  margin: -0.75rem;
+  border-color: var(--accent-strong);
+  transform: translateY(-2px);
 }
 
 .timeline-pin-wrap {
@@ -294,18 +300,18 @@ body {
 }
 
 .timeline-pin {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 9999px;
-  background-color: var(--line-strong);
-  border: 2px solid var(--background);
+  background-color: var(--background);
+  border: 2px solid var(--accent-strong);
   transition: all 0.15s ease;
 }
 
 .timeline-entry-current .timeline-pin {
   background-color: var(--accent-strong);
-  width: 0.625rem;
-  height: 0.625rem;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .timeline-entry:hover .timeline-pin {
@@ -336,12 +342,12 @@ body {
 }
 
 .timeline-state {
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--foreground-muted);
-  background-color: var(--surface-soft);
-  border: 1px solid var(--line);
-  padding: 0.125rem 0.5rem;
+  background-color: transparent;
+  border: 1px solid var(--line-strong);
+  padding: 0.125rem 0.625rem;
   border-radius: 9999px;
 }
 
