@@ -1,26 +1,629 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   DESIGN TOKENS — LIGHT THEME
+   ============================================================ */
+:root[data-theme='light'] {
+  --background: oklch(97.5% .012 84);
+  --surface-raised: oklab(99.24% .000397208 .00377919);
+  --surface-soft: oklab(98.344% .000769329 .00731969);
+  --chrome-surface: oklab(98.848% .000334678 .00382539);
+  --reader-surface: oklab(98.642% .000405983 .00580583);
+  --footer-surface: oklab(95.584% .00153647 .0109326);
+  --foreground: oklch(28% .028 62);
+  --foreground-muted: oklch(49% .014 64);
+  --accent-strong: oklch(61% .066 58);
+  --accent-ink: oklch(42% .055 56);
+  --accent-soft: oklch(82% .03 72);
+  --accent-wash: oklab(91% .00483844 .0194059/.52);
+  --line: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--foreground) 22%, transparent);
+
+  --reader-body-size: 1.0625rem;
+  --reader-body-leading: 2;
+  --reader-heading-one-size: 1.5rem;
+  --reader-heading-one-leading: 1.35;
+  --reader-heading-two-size: 1.2rem;
+  --reader-heading-two-leading: 1.4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   DESIGN TOKENS — DARK THEME
+   ============================================================ */
+:root[data-theme='dark'] {
+  --background: oklch(17% .012 78);
+  --surface-raised: oklab(26.84% .00208378 .0118177);
+  --surface-soft: oklab(23.85% .00191013 .0108329);
+  --chrome-surface: oklab(21.15% .00249494 .0117378);
+  --reader-surface: oklab(31.49% .00180925 .0128735);
+  --footer-surface: oklab(18.86% .00290306 .0116435);
+  --foreground: oklch(94% .01 84);
+  --foreground-muted: oklch(77% .014 82);
+  --accent-strong: oklch(72% .055 74);
+  --accent-ink: oklch(84% .03 78);
+  --accent-soft: oklch(50% .028 76);
+  --accent-wash: oklab(56% .00826912 .0288379/.24);
+  --line: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --line-strong: color-mix(in oklab, var(--foreground) 28%, transparent);
+
+  --reader-body-size: 1.0625rem;
+  --reader-body-leading: 2;
+  --reader-heading-one-size: 1.5rem;
+  --reader-heading-one-leading: 1.35;
+  --reader-heading-two-size: 1.2rem;
+  --reader-heading-two-leading: 1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--accent-wash);
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.page-wrap {
+  width: min(100%, 100% - 1rem);
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 640px) {
+  .page-wrap {
+    width: min(1180px, 100% - 1.5rem);
+  }
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  background-color: color-mix(in oklab, var(--background) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.brand-chip:hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-soft);
+}
+
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.header-nav-link:hover,
+.header-nav-link.active {
+  background-color: color-mix(in oklab, var(--surface-soft) 88%, transparent);
+  color: var(--foreground);
+}
+
+.control-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--foreground-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.control-chip:hover {
+  background-color: color-mix(in oklab, var(--surface-soft) 88%, transparent);
+  color: var(--foreground);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background-color: var(--chrome-surface);
+  color: var(--foreground);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-soft);
+  background-color: var(--surface-soft);
+}
+
+.btn:focus-visible {
+  ring: 2px;
+  ring-color: rgba(173, 123, 47, 0.4);
+}
+
+.btn-ghost {
+  border: none;
+  background: transparent;
+  color: var(--foreground-muted);
+}
+
+.btn-ghost:hover {
+  transform: none;
+  background-color: color-mix(in oklab, var(--surface-soft) 88%, transparent);
+  color: var(--foreground);
+}
+
+/* ============================================================
+   SURFACE PANEL
+   ============================================================ */
+.surface-panel {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line);
+}
+
+.surface-soft {
+  background-color: var(--surface-soft);
+}
+
+/* ============================================================
+   BADGE / TAG
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface-soft);
+  color: var(--foreground-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   TIMELINE (Home Page)
+   ============================================================ */
+.timeline-shell {
+  position: relative;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--line), transparent);
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 2.5rem;
+}
+
+.timeline-entry {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: all 0.15s ease;
+}
+
+.timeline-entry:last-child {
+  border-bottom: none;
+}
+
+.timeline-entry:hover .timeline-card {
+  background-color: var(--surface-soft);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  margin: -0.75rem;
+}
+
+.timeline-pin-wrap {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.25rem;
+  width: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-pin {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--line-strong);
+  border: 2px solid var(--background);
+  transition: all 0.15s ease;
+}
+
+.timeline-entry-current .timeline-pin {
+  background-color: var(--accent-strong);
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.timeline-entry:hover .timeline-pin {
+  background-color: var(--accent-strong);
+}
+
+.timeline-card {
+  transition: all 0.15s ease;
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timeline-order {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.timeline-date {
+  font-size: 0.75rem;
+  color: var(--foreground-muted);
+}
+
+.timeline-state {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  background-color: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.timeline-entry-current .timeline-state {
+  color: var(--accent-strong);
+  border-color: var(--accent-soft);
+  background-color: var(--accent-soft);
+}
+
+.timeline-title {
+  margin: 0.375rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.timeline-summary {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+}
+
+/* ============================================================
+   CHAPTER CATALOG CARDS
+   ============================================================ */
+.chapter-card {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 1.25rem 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.chapter-card:hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-soft);
+}
+
+/* ============================================================
+   READER
+   ============================================================ */
+.reader-shell {
+  background-color: var(--reader-surface);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  overflow: hidden;
+}
+
+.reader-topbar {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.5rem;
+}
+
+.reader-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.reader-font-button {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+}
+
+.reader-font-button:hover {
+  background-color: var(--surface-soft);
+  color: var(--foreground);
+}
+
+/* Reader prose typography */
+.reader-prose {
+  font-size: var(--reader-body-size);
+  line-height: var(--reader-body-leading);
+  color: var(--foreground);
+}
+
+.reader-prose h2 {
+  font-size: var(--reader-heading-one-size);
+  line-height: var(--reader-heading-one-leading);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.reader-prose h2:first-child {
+  margin-top: 0;
+}
+
+.reader-prose h3 {
+  font-size: var(--reader-heading-two-size);
+  line-height: var(--reader-heading-two-leading);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.25rem;
+  scroll-margin-top: 6rem;
+}
+
+.reader-prose p {
+  margin: 0 0 1.25rem;
+  color: var(--foreground);
+}
+
+.reader-prose hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+.reader-prose blockquote {
+  border-left: 3px solid var(--accent-strong);
+  margin: 1.5rem 0;
+  padding: 0.5rem 1.25rem;
+  color: var(--foreground-muted);
+  font-style: italic;
+}
+
+.reader-prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.reader-prose em {
+  font-style: italic;
+}
+
+/* Toggle switch */
+.reader-switch {
+  display: inline-flex;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  align-items: center;
+  cursor: pointer;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.2s ease;
+  padding: 0.125rem;
+}
+
+.reader-switch[data-checked='true'] {
+  background-color: var(--accent-strong);
+}
+
+.reader-switch-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+  transform: translateX(0);
+}
+
+.reader-switch[data-checked='true'] .reader-switch-thumb {
+  transform: translateX(1.25rem);
+}
+
+/* Outline sidebar */
+.reader-outline {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
+  padding: 0.875rem;
+}
+
+.reader-outline-link {
+  display: block;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.reader-outline-link:hover,
+.reader-outline-link.active {
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+}
+
+.reader-outline-link.active {
+  font-weight: 500;
+  color: var(--accent-strong);
+}
+
+/* ============================================================
+   AUDIO PLAYER
+   ============================================================ */
+.audio-shell {
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-soft);
+}
+
+.audio-progress {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--line-strong);
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+  margin-top: 0.5rem;
+}
+
+.audio-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-strong);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.audio-progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-strong);
+  cursor: pointer;
+  border: none;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 1rem;
+}
+
+.footer-link {
+  color: var(--foreground-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--foreground);
+}
+
+/* ============================================================
+   MICRO-ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.2s ease forwards;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .reader-topbar { padding: 0.875rem 1rem; }
+  .reader-body { padding: 1rem; }
+  .chapter-card { padding: 1rem 1.25rem; }
 }
