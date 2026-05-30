@@ -51,20 +51,20 @@ function makeHeadingComponents(headings: Heading[]) {
   };
 
   return {
-    h1: ({ children }: { children: React.ReactNode }) => {
+    h1: ({ children, ...props }: any) => {
       const text = String(children);
       const id = getHeadingId(text, 1);
-      return <h2 id={id} className="reader-prose-h2">{children}</h2>;
+      return <h2 id={id} className="reader-prose-h2" {...props}>{children}</h2>;
     },
-    h2: ({ children }: { children: React.ReactNode }) => {
+    h2: ({ children, ...props }: any) => {
       const text = String(children);
       const id = getHeadingId(text, 2);
-      return <h2 id={id} className="reader-prose-h2">{children}</h2>;
+      return <h2 id={id} className="reader-prose-h2" {...props}>{children}</h2>;
     },
-    h3: ({ children }: { children: React.ReactNode }) => {
+    h3: ({ children, ...props }: any) => {
       const text = String(children);
       const id = getHeadingId(text, 3);
-      return <h3 id={id} className="reader-prose-h3">{children}</h3>;
+      return <h3 id={id} className="reader-prose-h3" {...props}>{children}</h3>;
     },
   };
 }
