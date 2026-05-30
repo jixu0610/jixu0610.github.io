@@ -84,7 +84,7 @@ export default function Header({ locale }: HeaderProps) {
           {/* Language Switch */}
           <Link href={otherLocalePath} className="control-chip" title={otherLocaleLabel}>
             <span style={{ fontSize: '0.875rem' }}>{otherLocaleFlag}</span>
-            <span>{otherLocaleLabel}</span>
+            <span className="hidden sm:inline">{otherLocaleLabel}</span>
           </Link>
 
           {/* Theme Toggle */}
