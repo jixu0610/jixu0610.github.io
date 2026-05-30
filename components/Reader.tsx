@@ -55,7 +55,7 @@ function makeHeadingComponents(headings: Heading[]) {
     h1: ({ children, ...props }: any) => {
       const text = String(children);
       const id = getHeadingId(text, 1);
-      return <h2 id={id} className="reader-prose-h2" {...props}>{children}</h2>;
+      return <h1 id={id} className="reader-prose-h1" {...props}>{children}</h1>;
     },
     h2: ({ children, ...props }: any) => {
       const text = String(children);
@@ -99,6 +99,7 @@ export default function Reader({ content, locale, outlineState = 'open' }: Reade
   // Font size CSS variable
   const fontScale = fontSize * 0.0625; // each step = 1rem unit
   const bodySize = `${1.0625 + fontScale}rem`;
+  const h1Size = `${2.25 + fontScale * 0.6}rem`;
   const h2Size = `${1.5 + fontScale * 0.5}rem`;
   const h3Size = `${1.2 + fontScale * 0.5}rem`;
 
@@ -200,6 +201,7 @@ export default function Reader({ content, locale, outlineState = 'open' }: Reade
           className="reader-prose animate-fade-in"
           style={{
             '--reader-body-size': bodySize,
+            '--reader-title-size': h1Size,
             '--reader-heading-one-size': h2Size,
             '--reader-heading-two-size': h3Size,
           } as React.CSSProperties}
