@@ -19,7 +19,7 @@ export interface Chapter {
   updatedAt: string;
   draft: boolean;
   status: 'published' | 'current';
-  audio: AudioMeta;
+  audio?: AudioMeta;
   // Locale-specific fields
   zh: { title: string; summary: string };
   en: { title: string; summary: string };
@@ -137,11 +137,23 @@ export const CHAPTERS: Chapter[] = [
     publishedAt: '2026-05-12',
     updatedAt: '2026-05-12',
     draft: false,
-    status: 'current',
+    status: 'published',
     audio: { id: 'tianquan-de-liehen', filename: '06_第六章_天权的裂痕.m4a', mimeType: 'audio/mp4', durationSeconds: 1428 },
     outlineState: 'hidden',
     zh: { title: '第六章·天权的裂痕', summary: '从阿湘与自己的经历里，逐步看见天权之桥如何在恐惧与贪婪的单边停留中慢慢开裂，并理解"解释世界"何时会变成自我安慰的牢笼。' },
     en: { title: 'Chapter 6: The Crack in Heavenly Balance', summary: 'Through A-Xiang\'s and the author\'s own experiences, gradually seeing how the bridge of heavenly balance slowly cracks under one-sided dwelling in fear or greed.' },
+  },
+  {
+    slug: 'zicheng-renjian',
+    order: 7,
+    publishedAt: '2026-06-03',
+    updatedAt: '2026-06-03',
+    draft: false,
+    status: 'current',
+    audio: undefined,
+    outlineState: 'hidden',
+    zh: { title: '第七章·自成人间', summary: '从午睡时误把马蜂当作苍蝇的一瞬间出发，重新理解经验、心中世界、福祸执着与"自成人间收日月"的真正含义。' },
+    en: { title: 'Chapter 7: A Human World Formed Within', summary: 'Starting from the moment of mistaking a hornet for a fly during a nap, re-examining experience, the inner world, attachment to fortune and misfortune, and the true meaning of "forming your own human world that gathers sun and moon."' },
   },
 ];
 

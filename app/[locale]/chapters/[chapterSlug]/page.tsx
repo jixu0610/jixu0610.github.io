@@ -93,11 +93,13 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
             </p>
 
             {/* Audio Player */}
-            <AudioPlayer
-              audio={chapter.audio}
-              chapterTitle={chapterTitle}
-              locale={loc}
-            />
+            {chapter.audio && (
+              <AudioPlayer
+                audio={chapter.audio}
+                chapterTitle={chapterTitle}
+                locale={loc}
+              />
+            )}
           </div>
 
           {/* Body */}

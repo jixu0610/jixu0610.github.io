@@ -20,6 +20,7 @@ export function getChapterContent(locale: string, slug: string): string {
     'pozhi-jian-shi-dingxin': '04_第四章_破执_见势_定心',
     'tianquan-shi-ruhe-bei-faxian': '05_第五章_天权是如何被发现的',
     'tianquan-de-liehen': '06_第六章_天权的裂痕',
+    'zicheng-renjian': '07_第七章_自成人间',
   };
 
   const enSlugToFilename: Record<string, string> = {
@@ -30,6 +31,7 @@ export function getChapterContent(locale: string, slug: string): string {
     'pozhi-jian-shi-dingxin': '04_Chapter_4_Breaking_Obsession',
     'tianquan-shi-ruhe-bei-faxian': '05_Chapter_5_How_Tianquan_Was_Found',
     'tianquan-de-liehen': '06_Chapter_6_The_Crack_of_Tianquan',
+    'zicheng-renjian': '07_Chapter_7_Self_Made_World',
   };
 
   const filenameMap = locale === 'zh' ? slugToFilename : enSlugToFilename;
