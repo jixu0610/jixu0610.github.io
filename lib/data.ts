@@ -151,7 +151,7 @@ export const CHAPTERS: Chapter[] = [
     draft: false,
     status: 'current',
     audio: undefined,
-    outlineState: 'hidden',
+    outlineState: 'collapsed',
     zh: { title: '第七章·自成人间', summary: '从午睡时误把马蜂当作苍蝇的一瞬间出发，重新理解经验、心中世界、福祸执着与"自成人间收日月"的真正含义。' },
     en: { title: 'Chapter 7: A Human World Formed Within', summary: 'Starting from the moment of mistaking a hornet for a fly during a nap, re-examining experience, the inner world, attachment to fortune and misfortune, and the true meaning of "forming your own human world that gathers sun and moon."' },
   },
